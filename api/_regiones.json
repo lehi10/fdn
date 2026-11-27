@@ -1,0 +1,94 @@
+{
+  "_ayuda": "Una entrada por ciudad. Lo usan /api/region (datos en vivo) y data/paginas.py (escribe public/<id>.html). Tipos de fuente: gobpe-incidencias, gobpe-avisos, seal, pluz. Una empresa sin fuentes muestra solo sus enlaces y teléfonos.",
+  "lima": {
+    "nombre": "Lima",
+    "ciudad": "Lima",
+    "cubre": "Lima Metropolitana y Callao",
+    "palabras": "\\bLima\\b|Callao",
+    "noticias": "(Lima OR Callao)",
+    "oficiales": ["munilima"],
+    "servicios": [
+      {
+        "servicio": "agua", "empresa": "SEDAPAL", "cubre": "Lima y Callao",
+        "fuentes": [{ "tipo": "gobpe-avisos", "inst": "sedapal" }],
+        "nota": "SEDAPAL no publica una lista abierta de cortes: los muestra en su mapa y en su canal de WhatsApp.",
+        "enlaces": [
+          { "t": "Mapa de cortes de agua de SEDAPAL", "u": "/mapas#agua" },
+          { "t": "Canal de WhatsApp de SEDAPAL", "u": "https://whatsapp.com/channel/0029VadvaqE1HspvpRn42J3v" },
+          { "t": "Puntos de agua gratuita en emergencias", "u": "https://sedapal.maps.arcgis.com/apps/webappviewer/index.html?id=c5cd10b04b454687836f0759ec165334" }
+        ],
+        "telefonos": [{ "t": "Aquafono", "n": "(01) 317-8000", "tel": "013178000" }],
+        "web": "https://www.sedapal.com.pe/paginas/interrupciones-de-servicio"
+      },
+      {
+        "servicio": "luz", "empresa": "Pluz", "cubre": "Lima norte, Callao y el norte de la región Lima",
+        "fuentes": [{ "tipo": "pluz" }],
+        "enlaces": [{ "t": "Cortes programados de la semana (PDF)", "u": "https://www.pluz.pe/es/ayuda/enterate-de-los-cortes-de-luz-programados.html" }],
+        "telefonos": [],
+        "web": "https://www.pluz.pe/es/ayuda/enterate-de-los-cortes-de-luz-programados.html"
+      },
+      {
+        "servicio": "luz", "empresa": "Luz del Sur", "cubre": "Lima sur, centro y este",
+        "fuentes": [],
+        "nota": "Luz del Sur no publica una lista abierta: consulta tu caso con tu número de suministro.",
+        "enlaces": [{ "t": "Consultar mi suministro en Luz del Sur", "u": "https://www.luzdelsur.pe/es" }],
+        "telefonos": [{ "t": "Fonoluz", "n": "(01) 617-5000", "tel": "016175000" }],
+        "web": "https://www.luzdelsur.pe/es"
+      }
+    ]
+  },
+  "arequipa": {
+    "nombre": "Arequipa",
+    "ciudad": "Arequipa",
+    "cubre": "Arequipa y su región",
+    "palabras": "Arequipa|Camaná|Mollendo|Islay|Caylloma|Majes",
+    "noticias": "Arequipa",
+    "oficiales": ["regionarequipa", "muniarequipa"],
+    "servicios": [
+      {
+        "servicio": "agua", "empresa": "SEDAPAR", "cubre": "Arequipa y su región",
+        "fuentes": [{ "tipo": "gobpe-incidencias", "inst": "sedapar" }],
+        "enlaces": [{ "t": "Todas las incidencias de SEDAPAR", "u": "https://www.gob.pe/institucion/sedapar/noticias" }],
+        "telefonos": [{ "t": "SEDAPAR", "n": "(054) 606262", "tel": "054606262" }],
+        "web": "https://www.gob.pe/institucion/sedapar/noticias"
+      },
+      {
+        "servicio": "luz", "empresa": "SEAL", "cubre": "Arequipa y su región",
+        "fuentes": [{ "tipo": "seal" }],
+        "nota": "Para saber si te toca, busca el número de tu circuito o subestación en la parte de arriba de tu recibo.",
+        "enlaces": [{ "t": "Calendario de cortes de SEAL", "u": "https://www.seal.com.pe/clientes/Lists/Calendario/calendar.aspx" }],
+        "telefonos": [{ "t": "Fono SEAL", "n": "(054) 381188", "tel": "054381188" }],
+        "web": "https://www.seal.com.pe/clientes/Lists/Calendario/calendar.aspx"
+      }
+    ]
+  },
+  "piura": {
+    "nombre": "Piura",
+    "ciudad": "Piura",
+    "cubre": "Piura y su región",
+    "palabras": "Piura|Sullana|Paita|Talara|Castilla|Catacaos|Chulucanas|Máncora|Veintiséis de Octubre",
+    "noticias": "Piura",
+    "oficiales": ["regionpiura", "munipiura"],
+    "servicios": [
+      {
+        "servicio": "agua", "empresa": "EPS Grau", "cubre": "Piura y su región",
+        "fuentes": [{ "tipo": "gobpe-avisos", "inst": "epssgrau" }],
+        "nota": "EPS Grau no publica una lista de cortes: mostramos sus notas de prensa sobre el servicio.",
+        "enlaces": [{ "t": "Notas de prensa de EPS Grau", "u": "https://www.gob.pe/institucion/epssgrau/noticias" }],
+        "telefonos": [
+          { "t": "EPS Grau, línea gratuita", "n": "0800-00026", "tel": "080000026" },
+          { "t": "WhatsApp de EPS Grau", "n": "969 382 556", "wa": "51969382556" }
+        ],
+        "web": "https://www.epsgrau.pe/"
+      },
+      {
+        "servicio": "luz", "empresa": "Enosa", "cubre": "Piura y Tumbes",
+        "fuentes": [{ "tipo": "gobpe-avisos", "inst": "enosa" }],
+        "nota": "Enosa no publica una lista de cortes: mostramos sus comunicados sobre el servicio.",
+        "enlaces": [{ "t": "Enosa (Distriluz)", "u": "https://www.distriluz.com.pe/enosa" }],
+        "telefonos": [{ "t": "Enosa, central", "n": "(073) 284050", "tel": "073284050" }],
+        "web": "https://www.distriluz.com.pe/enosa"
+      }
+    ]
+  }
+}

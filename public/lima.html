@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sitio.css?v=b4233648">
+<!-- /head -->
+<title>Lima: cortes de agua y luz, lluvia y avisos · Fenómeno del Niño</title>
+<meta name="description" content="Cortes de agua y luz anunciados en Lima Metropolitana y Callao, pronóstico de lluvia de 7 días y avisos oficiales, al día. Fuentes: SEDAPAL, Pluz, Luz del Sur.">
+</head>
+<body data-hub="lima">
+
+<!-- @cabecera -->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Fenómeno del Niño, inicio">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg>
+      <span><span class="name">Fenómeno del Niño</span><span class="tag">El Niño en el Perú, al día</span></span>
+    </a>
+    <nav class="main" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/ciudades" data-mi><span data-mi-n>Mi ciudad</span></a>
+      <a href="/prepararte">Prepárate</a>
+      <a href="/mapas">Mapas</a>
+      <a href="/noticias">Noticias</a>
+      <a href="/historia">Historia</a>
+    </nav>
+    <div class="hact">
+      <a class="sos" href="tel:115" aria-label="Emergencias: llamar al 115, Defensa Civil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>115</a>
+      <button class="wa" type="button" data-share="page" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Compartir</span></button>
+    </div>
+  </div>
+</header>
+<div class="estadobar" id="estadobar" hidden><div class="wrap"><span class="ebt">Estado oficial</span><a id="estadotxt" target="_blank" rel="noopener"></a></div></div>
+<!-- /cabecera -->
+
+<!-- Página generada por data/paginas.py desde data/plantilla-ciudad.html y api/_regiones.json: edita esos archivos, no este. -->
+<main id="contenido" class="wrap">
+  <div class="phead">
+    <nav class="hubsw" aria-label="Elegir ciudad"><a href="/lima" aria-current="page">Lima</a><a href="/arequipa">Arequipa</a><a href="/piura">Piura</a><a href="/ciudades">Otra ciudad</a></nav>
+    <h1>Lima</h1>
+    <p id="hoy">Cortes de agua y luz, lluvia y avisos oficiales de Lima Metropolitana y Callao.</p>
+  </div>
+
+  <div class="tabs">
+    <button type="button" data-tab="agua">Agua<span class="cnt" id="n-agua"></span></button>
+    <button type="button" data-tab="luz">Luz<span class="cnt" id="n-luz"></span></button>
+    <button type="button" data-tab="clima">Lluvia</button>
+    <button type="button" data-tab="noticias">Noticias</button>
+    <button type="button" data-tab="prepararte">Prepárate</button>
+  </div>
+
+  <section data-panel="agua" aria-label="Cortes de agua">
+    <section class="srv" aria-labelledby="srvt0">
+      <h2 class="bh" id="srvt0"><span><svg class="srvico agua" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg>SEDAPAL</span><small>Lima y Callao</small></h2>
+      <p class="srvnota">SEDAPAL no publica una lista abierta de cortes: los muestra en su mapa y en su canal de WhatsApp.</p>
+      <div class="srvlive" id="srv0"><div class="skel" style="height:120px"></div></div>
+      <div class="srvlinks"><a href="/mapas#agua">Mapa de cortes de agua de SEDAPAL</a><a href="https://whatsapp.com/channel/0029VadvaqE1HspvpRn42J3v" target="_blank" rel="noopener">Canal de WhatsApp de SEDAPAL</a><a href="https://sedapal.maps.arcgis.com/apps/webappviewer/index.html?id=c5cd10b04b454687836f0759ec165334" target="_blank" rel="noopener">Puntos de agua gratuita en emergencias</a></div>
+    </section>
+  </section>
+
+  <section data-panel="luz" aria-label="Cortes de luz" hidden>
+    <section class="srv" aria-labelledby="srvt1">
+      <h2 class="bh" id="srvt1"><span><svg class="srvico luz" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Pluz</span><small>Lima norte, Callao y el norte de la región Lima</small></h2>
+      <div class="srvlive" id="srv1"><div class="skel" style="height:120px"></div></div>
+      <div class="srvlinks"><a href="https://www.pluz.pe/es/ayuda/enterate-de-los-cortes-de-luz-programados.html" target="_blank" rel="noopener">Cortes programados de la semana (PDF)</a></div>
+    </section>
+    <section class="srv" aria-labelledby="srvt2">
+      <h2 class="bh" id="srvt2"><span><svg class="srvico luz" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Luz del Sur</span><small>Lima sur, centro y este</small></h2>
+      <p class="srvnota">Luz del Sur no publica una lista abierta: consulta tu caso con tu número de suministro.</p>
+      <div class="srvlive" id="srv2"><div class="skel" style="height:120px"></div></div>
+      <div class="srvlinks"><a href="https://www.luzdelsur.pe/es" target="_blank" rel="noopener">Consultar mi suministro en Luz del Sur</a></div>
+    </section>
+  </section>
+
+  <section data-panel="clima" aria-label="Lluvia esta semana" hidden>
+    <div id="cityBody"><div class="skel" style="height:260px"></div></div>
+    <div class="tiles" style="margin-top:20px">
+      <a class="tile" href="/mapas#satelite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.4A4.8 4.8 0 0 0 7 18z"/></svg>
+        <b>Satélite</b><span>Las nubes sobre Lima en las últimas 24 horas</span>
+      </a>
+      <a class="tile" href="/mapas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>
+        <b>Mapa del calor y la lluvia</b><span>El mar y la lluvia medidos por satélite</span>
+      </a>
+    </div>
+    <p class="source">Pronóstico: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. No reemplaza los avisos de <a href="https://www.senamhi.gob.pe/?p=aviso-meteorologico" target="_blank" rel="noopener">SENAMHI</a>.</p>
+  </section>
+
+  <section data-panel="noticias" aria-label="Noticias de Lima" hidden>
+    <h2 class="bh">De fuentes oficiales</h2>
+    <ul class="list" id="oficiales"><li><div class="skel" style="height:90px"></div></li></ul>
+    <p class="source">Notas publicadas en <a href="https://www.gob.pe/" target="_blank" rel="noopener">gob.pe</a> por la Municipalidad de Lima, y por INDECI, SENAMHI, Osinergmin, Sunass y Minsa cuando mencionan a Lima.</p>
+    <h2 class="bh" style="margin-top:30px">En los medios, esta semana</h2>
+    <ul class="list" id="medios"><li><div class="skel" style="height:90px"></div></li></ul>
+    <p class="source">Notas sobre lluvias, huaicos, cortes y El Niño en Lima, vía <a href="https://news.google.com/" target="_blank" rel="noopener">Google Noticias</a>.</p>
+  </section>
+
+  <section data-panel="prepararte" aria-label="Prepárate en Lima" hidden>
+    <div id="zonacta"></div>
+    <a class="todo-cta" href="/historia?ciudad=Lima">
+      <div><b>Qué pasó en Lima con otros Niños</b><span>Lo que dejaron los de 1983, 1998, 2017 y 2023, con fuentes oficiales.</span></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <h2 class="bh" style="margin-top:30px">Teléfonos</h2>
+    <div class="phones hubphones">
+      <a href="tel:013178000"><b class="largo">(01) 317-8000</b><span>Aquafono</span></a>
+      <a href="tel:016175000"><b class="largo">(01) 617-5000</b><span>Fonoluz</span></a>
+      <a href="tel:115"><b>115</b><span>Defensa Civil</span></a>
+      <a href="tel:116"><b>116</b><span>Bomberos</span></a>
+      <a href="tel:106"><b>106</b><span>SAMU, urgencias</span></a>
+    </div>
+    <p class="cite">Fuentes: las páginas oficiales de cada empresa y <a href="https://www.gob.pe/547-telefonos-de-emergencia" target="_blank" rel="noopener">PCM</a>.</p>
+  </section>
+</main>
+
+<!-- @pie -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" style="margin-bottom:12px"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg><span class="name" style="font-size:19px">Fenómeno del Niño</span></a>
+      <p style="margin:0">Un proyecto independiente para entender El Niño sin tecnicismos. No somos una entidad del Estado: juntamos y explicamos lo que publican las fuentes oficiales.</p>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <ul><li><a href="/">Inicio</a></li><li><a href="/prepararte">Prepárate</a></li><li><a href="/mapas">Mapas</a></li><li><a href="/noticias">Noticias</a></li><li><a href="/historia">Historia</a></li><li><a href="/lima">Lima</a></li><li><a href="/arequipa">Arequipa</a></li><li><a href="/piura">Piura</a></li><li><a href="/acerca">Quiénes somos</a></li></ul>
+    </div>
+    <div class="fsrc">
+      <h4>Fuentes</h4>
+      <ul>
+        <li><a href="https://enfen.imarpe.gob.pe/" target="_blank" rel="noopener">ENFEN</a></li>
+        <li><a href="https://www.gob.pe/senamhi" target="_blank" rel="noopener">SENAMHI</a></li>
+        <li><a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a></li>
+        <li><a href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud</a></li>
+        <li><a href="https://www.cpc.ncep.noaa.gov/" target="_blank" rel="noopener">NOAA</a> y <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a></li>
+        <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></li>
+        <li><a href="/acerca">Todas las fuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>En una emergencia</h4>
+      <a class="emerg" href="tel:115">115</a>
+      <p style="margin:6px 0 0">Defensa Civil. Sigue a <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">SENAMHI</a> e <a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a>.</p>
+    </div>
+    <div class="legal">Los pronósticos son modelos y pueden cambiar. Fotos con licencia libre de Wikimedia Commons (cada una lleva su autor y licencia); imágenes satelitales de NOAA y NASA (dominio público).</div>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Menú">
+  <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+  <a href="/ciudades" data-mi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><span data-mi-n>Mi ciudad</span></a>
+  <a href="/prepararte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><span>Prepárate</span></a>
+  <button type="button" class="tbmas" data-mas aria-haspopup="dialog" aria-controls="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Más</span></button>
+</nav>
+<dialog class="sheet" id="mas" aria-label="Más secciones">
+  <div class="sheetin">
+    <div class="sheeth"><b>Más secciones</b><button type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheetg">
+    <a href="/mapas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><b>Mapa del calor y la lluvia</b><span>El mar y la lluvia, por satélite</span></a>
+    <a href="/mapas#satelite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.4A4.8 4.8 0 0 0 7 18z"/></svg><b>Satélite</b><span>Las nubes de las últimas 24 horas</span></a>
+    <a href="/noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg><b>Noticias</b><span>Medios y comunicados del ENFEN</span></a>
+    <a href="/historia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><b>Historia</b><span>Los Niños de 1983, 1998, 2017 y 2023</span></a>
+    <a href="/ciudades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><b>Otras ciudades</b><span>La lluvia en 19 ciudades</span></a>
+    <a href="/acerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.5"/></svg><b>Quiénes somos</b><span>Fuentes y cómo calculamos</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /pie -->
+
+<script src="/js/comun.js?v=671958e0"></script>
+<script src="/js/ciudad.js?v=92a73f22"></script>
+</body>
+</html>

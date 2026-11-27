@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sitio.css?v=b4233648">
+<!-- /head -->
+<title>Mapa del calor, la lluvia y el satélite · Fenómeno del Niño</title>
+<meta name="description" content="Mapa interactivo de la temperatura del mar, la lluvia y el calor en el Perú, medidos por satélites de la NASA, y las fotos del satélite GOES-19 de las últimas 24 horas.">
+</head>
+<body>
+
+<!-- @cabecera -->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Fenómeno del Niño, inicio">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg>
+      <span><span class="name">Fenómeno del Niño</span><span class="tag">El Niño en el Perú, al día</span></span>
+    </a>
+    <nav class="main" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/ciudades" data-mi><span data-mi-n>Mi ciudad</span></a>
+      <a href="/prepararte">Prepárate</a>
+      <a href="/mapas">Mapas</a>
+      <a href="/noticias">Noticias</a>
+      <a href="/historia">Historia</a>
+    </nav>
+    <div class="hact">
+      <a class="sos" href="tel:115" aria-label="Emergencias: llamar al 115, Defensa Civil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>115</a>
+      <button class="wa" type="button" data-share="page" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Compartir</span></button>
+    </div>
+  </div>
+</header>
+<div class="estadobar" id="estadobar" hidden><div class="wrap"><span class="ebt">Estado oficial</span><a id="estadotxt" target="_blank" rel="noopener"></a></div></div>
+<!-- /cabecera -->
+
+<main id="contenido" class="wrap">
+  <div class="phead">
+    <h1>Mapas y satélite</h1>
+    <p>Lo que miden los satélites ahora mismo sobre el Perú.</p>
+  </div>
+
+  <div class="tabs">
+    <button type="button" data-tab="mapa">Calor y lluvia</button>
+    <button type="button" data-tab="satelite">Satélite</button>
+    <button type="button" data-tab="pacifico">El Pacífico</button>
+    <button type="button" data-tab="agua">Cortes de agua</button>
+  </div>
+
+  <!-- ===== Mapa interactivo ===== -->
+  <section data-panel="mapa" aria-label="Mapa del calor y la lluvia">
+    <div class="mapbar">
+      <div class="seg" role="group" aria-label="Qué mostrar en el mapa">
+        <button type="button" data-capa="mar" aria-pressed="true">Mar caliente</button>
+        <button type="button" data-capa="lluvia" aria-pressed="false">Lluvia</button>
+        <button type="button" data-capa="calor" aria-pressed="false">Calor en tierra</button>
+      </div>
+    </div>
+    <div class="mapbox">
+      <div id="mapcanvas" role="region" aria-label="Mapa interactivo del Perú" tabindex="0"></div>
+      <div class="mapdate" id="mapdate"></div>
+      <div class="maplegend" id="maplegend" hidden></div>
+      <div class="mapread" id="mapread" hidden></div>
+    </div>
+    <p class="mapnote" id="mapnote"></p>
+    <p class="source">Toca el mapa para ver el valor en ese punto. <span id="mapsrc"></span></p>
+  </section>
+
+  <!-- ===== Satélite ===== -->
+  <section data-panel="satelite" aria-label="Satélite" hidden>
+    <div class="satbar">
+      <div class="seg" role="group" aria-label="Zona">
+        <button type="button" data-view="lima" aria-pressed="true">Lima</button>
+        <button type="button" data-view="piura" aria-pressed="false">Piura</button>
+        <button type="button" data-view="arequipa" aria-pressed="false">Arequipa</button>
+        <button type="button" data-view="peru" aria-pressed="false">Todo el Perú</button>
+      </div>
+      <span class="source" id="sattime" style="margin:0">Cargando…</span>
+    </div>
+    <figure class="player" id="player">
+      <div class="stage" id="stage">
+        <a id="sathd" href="#" target="_blank" rel="noopener" aria-label="Ver esta foto en alta resolución"><img id="satimg" alt="Imagen satelital en color natural de las nubes sobre Lima y la costa central del Perú"></a>
+        <svg class="borders" id="borders" aria-hidden="true"></svg>
+        <div class="pins" id="pins" aria-hidden="true"></div>
+        <div class="stamp" id="stamp"></div>
+        <button class="bigplay" id="bigplay" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ef7d3c"/><path d="M9.5 7.5v9l7-4.5z" fill="#0b1f33"/></svg>
+          <span>Ver las últimas 24 horas<small id="bigplaysub">unas 25 fotos</small></span>
+        </button>
+        <div class="loadbar" id="loadwrap" hidden><i id="loadbar"></i></div>
+      </div>
+      <div class="controls">
+        <button class="pbtn" id="play" type="button" aria-label="Reproducir">
+          <svg id="icoplay" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+          <svg id="icopause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>
+        </button>
+        <div class="tl">
+          <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Elegir la hora de la foto" disabled>
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+        </div>
+        <div class="seg" role="group" aria-label="Período">
+          <button type="button" data-mode="24" aria-pressed="true">24 h</button>
+          <button type="button" data-mode="3" aria-pressed="false">3 h</button>
+        </div>
+      </div>
+      <figcaption>Satélite GOES-19 de NOAA, en color natural de día e infrarrojo de noche, servido por NASA GIBS con una o dos horas de retraso. En 24 h se ve una foto por hora; en 3 h, una cada 10 minutos. Las fronteras y los nombres los agregamos nosotros. Toca la imagen para verla en alta resolución. Fuente: <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a> y <a href="https://www.star.nesdis.noaa.gov/GOES/" target="_blank" rel="noopener">NOAA/NESDIS</a>.</figcaption>
+    </figure>
+
+    <details class="acc" style="margin-top:22px">
+      <summary>Cómo leer el satélite</summary>
+      <div class="accb">
+        <p style="margin:0 0 10px">Las nubes blancas y gruesas que crecen sobre la costa norte y la selva en la tarde suelen traer lluvia fuerte. Con el mar caliente, en la costa se forman nubes que normalmente no aparecen.</p>
+        <p style="margin:0">El satélite está a 36.000 km de altura, siempre sobre el mismo punto de la Tierra, y toma una foto de Sudamérica cada 10 minutos.</p>
+      </div>
+    </details>
+    <details class="acc" id="cmpbox">
+      <summary>Para curiosos: comparar las dos fuentes del satélite</summary>
+      <div class="accb" id="compare">
+        <div class="cmphead">
+          <span class="muted">NOAA y NASA GIBS</span>
+          <div class="seg" role="group" aria-label="Qué comparar">
+            <button type="button" data-cmp="ult" aria-pressed="true">Lo más reciente</button>
+            <button type="button" data-cmp="misma" aria-pressed="false">Misma hora</button>
+          </div>
+        </div>
+        <p class="muted cmpnote" id="cmpnote">Las dos muestran fotos del mismo satélite, GOES-19. Cambia cómo se recortan y qué tan rápido se publican.</p>
+        <div class="cmpgrid">
+          <figure>
+            <div class="cmpimg"><a id="cmpNoaaA" href="#" target="_blank" rel="noopener"><img id="cmpNoaa" alt="Última imagen de NOAA del norte de Sudamérica" loading="lazy"></a><div class="stamp" id="cmpNoaaS"></div></div>
+            <figcaption><b>NOAA</b> · recorte fijo del norte de Sudamérica<br><span id="cmpNoaaT">Cargando…</span><br>Llega antes, pero no se puede centrar en Lima. Fuente: <a href="https://www.star.nesdis.noaa.gov/GOES/sector.php?sat=G19&amp;sector=nsa" target="_blank" rel="noopener">NOAA/NESDIS</a>.</figcaption>
+          </figure>
+          <figure>
+            <div class="cmpimg"><a id="cmpGibsA" href="#" target="_blank" rel="noopener"><img id="cmpGibs" alt="Imagen de NASA GIBS centrada en Lima" loading="lazy"></a><div class="stamp" id="cmpGibsS"></div></div>
+            <figcaption><b>NASA GIBS</b> · recorte a medida, centrado en Lima<br><span id="cmpGibsT">Cargando…</span><br>Permite enfocar cualquier zona, pero se publica con retraso. Fuente: <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a>.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== El Pacífico ===== -->
+  <section data-panel="pacifico" aria-label="El Pacífico esta semana" hidden>
+    <figure style="margin:0">
+      <a href="/api/imagen?id=pacifico" target="_blank" rel="noopener"><img id="pacimg" data-src="/api/imagen?id=pacifico" alt="Mapas de NOAA de temperatura y anomalía del mar en el Pacífico tropical" style="width:100%;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;display:block"></a>
+      <figcaption class="figc">Arriba, la temperatura del mar; abajo, cuánto se aleja de lo normal. El rojo pegado a Sudamérica es El Niño. Toca la imagen para verla grande. Fuente: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/sstanim.shtml" target="_blank" rel="noopener">NOAA CPC</a>.</figcaption>
+    </figure>
+    <a class="more-link" href="/historia#mar">¿Es más fuerte que el de 1998? Ver la comparación</a>
+  </section>
+
+  <!-- ===== Cortes de agua (SEDAPAL) ===== -->
+  <section data-panel="agua" aria-label="Cortes de agua en Lima y Callao" hidden>
+    <p class="aguatxt">Mapa oficial de <b>SEDAPAL</b> con los cortes de agua programados y por emergencia en Lima y Callao. Busca tu dirección o acerca el mapa a tu distrito y toca la zona marcada para ver el horario.</p>
+    <a class="btn primary ext" href="https://sedapal.maps.arcgis.com/apps/webappviewer/index.html?id=32603d5182d846f69bd4cb6703d66e88" target="_blank" rel="noopener">Abrir el mapa en pantalla completa</a>
+    <div class="aguabox"><iframe id="aguamap" title="Mapa de interrupciones del servicio de agua de SEDAPAL" data-src="https://sedapal.maps.arcgis.com/apps/webappviewer/index.html?id=32603d5182d846f69bd4cb6703d66e88" loading="lazy" allow="geolocation"></iframe></div>
+    <p class="figc">Fuente: <a href="https://sedapal.maps.arcgis.com/apps/webappviewer/index.html?id=32603d5182d846f69bd4cb6703d66e88" target="_blank" rel="noopener">SEDAPAL, Consulta de interrupciones</a>. Para reportar una fuga o falta de agua: Aquafono <a href="tel:013178000">(01) 317-8000</a>. Cuando hay huaicos en Lima, SEDAPAL suele cortar el agua en la planta de La Atarjea: guarda agua en recipientes limpios y tapados.</p>
+  </section>
+</main>
+
+<!-- @pie -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" style="margin-bottom:12px"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg><span class="name" style="font-size:19px">Fenómeno del Niño</span></a>
+      <p style="margin:0">Un proyecto independiente para entender El Niño sin tecnicismos. No somos una entidad del Estado: juntamos y explicamos lo que publican las fuentes oficiales.</p>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <ul><li><a href="/">Inicio</a></li><li><a href="/prepararte">Prepárate</a></li><li><a href="/mapas">Mapas</a></li><li><a href="/noticias">Noticias</a></li><li><a href="/historia">Historia</a></li><li><a href="/lima">Lima</a></li><li><a href="/arequipa">Arequipa</a></li><li><a href="/piura">Piura</a></li><li><a href="/acerca">Quiénes somos</a></li></ul>
+    </div>
+    <div class="fsrc">
+      <h4>Fuentes</h4>
+      <ul>
+        <li><a href="https://enfen.imarpe.gob.pe/" target="_blank" rel="noopener">ENFEN</a></li>
+        <li><a href="https://www.gob.pe/senamhi" target="_blank" rel="noopener">SENAMHI</a></li>
+        <li><a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a></li>
+        <li><a href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud</a></li>
+        <li><a href="https://www.cpc.ncep.noaa.gov/" target="_blank" rel="noopener">NOAA</a> y <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a></li>
+        <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></li>
+        <li><a href="/acerca">Todas las fuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>En una emergencia</h4>
+      <a class="emerg" href="tel:115">115</a>
+      <p style="margin:6px 0 0">Defensa Civil. Sigue a <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">SENAMHI</a> e <a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a>.</p>
+    </div>
+    <div class="legal">Los pronósticos son modelos y pueden cambiar. Fotos con licencia libre de Wikimedia Commons (cada una lleva su autor y licencia); imágenes satelitales de NOAA y NASA (dominio público).</div>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Menú">
+  <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+  <a href="/ciudades" data-mi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><span data-mi-n>Mi ciudad</span></a>
+  <a href="/prepararte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><span>Prepárate</span></a>
+  <button type="button" class="tbmas" data-mas aria-haspopup="dialog" aria-controls="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Más</span></button>
+</nav>
+<dialog class="sheet" id="mas" aria-label="Más secciones">
+  <div class="sheetin">
+    <div class="sheeth"><b>Más secciones</b><button type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheetg">
+    <a href="/mapas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><b>Mapa del calor y la lluvia</b><span>El mar y la lluvia, por satélite</span></a>
+    <a href="/mapas#satelite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.4A4.8 4.8 0 0 0 7 18z"/></svg><b>Satélite</b><span>Las nubes de las últimas 24 horas</span></a>
+    <a href="/noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg><b>Noticias</b><span>Medios y comunicados del ENFEN</span></a>
+    <a href="/historia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><b>Historia</b><span>Los Niños de 1983, 1998, 2017 y 2023</span></a>
+    <a href="/ciudades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><b>Otras ciudades</b><span>La lluvia en 19 ciudades</span></a>
+    <a href="/acerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.5"/></svg><b>Quiénes somos</b><span>Fuentes y cómo calculamos</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /pie -->
+
+<script src="/js/comun.js?v=671958e0"></script>
+<script src="/js/mapas.js?v=dfad94e2"></script>
+</body>
+</html>

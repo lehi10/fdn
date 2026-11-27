@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sitio.css?v=b4233648">
+<!-- /head -->
+<title>Quiénes somos · Fenómeno del Niño</title>
+<meta name="description" content="Quién hace este sitio, de dónde salen los datos, cómo calculamos los niveles y cómo corregimos errores.">
+<style>
+  :root { --mark: #fff4c2; }
+  @media (prefers-color-scheme: dark) { :root { --mark: #4a4020; } }
+  .texto { max-width: 680px; padding-top: 34px; font-size: 17px; line-height: 1.7; }
+  .texto h1 { font-family: var(--serif); font-size: clamp(32px, 5vw, 46px); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; margin: 0 0 20px; }
+  .texto h2 { font-family: var(--serif); font-size: 25px; font-weight: 600; margin: 40px 0 8px; padding-top: 12px; border-top: 2px solid var(--text); }
+  .texto h3 { font-size: 16.5px; margin: 22px 0 4px; }
+  .texto p { margin: 0 0 16px; }
+  .texto .small { font-size: 14.5px; color: var(--muted); }
+  .lead { font-family: var(--serif); font-size: 22px; line-height: 1.5; }
+  .texto ul { padding-left: 20px; margin: 0 0 18px; }
+  .texto li { margin-bottom: 6px; }
+  .sign { color: var(--muted); font-style: italic; font-family: var(--serif); font-size: 20px; }
+  mark { background: var(--mark); color: inherit; padding: 0 3px; }
+  @media (max-width: 760px) { .texto { font-size: 16px; padding-top: 22px; } .lead { font-size: 19px; } }
+</style>
+</head>
+<body>
+
+<!-- @cabecera -->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Fenómeno del Niño, inicio">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg>
+      <span><span class="name">Fenómeno del Niño</span><span class="tag">El Niño en el Perú, al día</span></span>
+    </a>
+    <nav class="main" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/ciudades" data-mi><span data-mi-n>Mi ciudad</span></a>
+      <a href="/prepararte">Prepárate</a>
+      <a href="/mapas">Mapas</a>
+      <a href="/noticias">Noticias</a>
+      <a href="/historia">Historia</a>
+    </nav>
+    <div class="hact">
+      <a class="sos" href="tel:115" aria-label="Emergencias: llamar al 115, Defensa Civil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>115</a>
+      <button class="wa" type="button" data-share="page" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Compartir</span></button>
+    </div>
+  </div>
+</header>
+<div class="estadobar" id="estadobar" hidden><div class="wrap"><span class="ebt">Estado oficial</span><a id="estadotxt" target="_blank" rel="noopener"></a></div></div>
+<!-- /cabecera -->
+
+<main id="contenido" class="wrap"><div class="texto">
+  <h1>Quiénes somos</h1>
+
+  <p class="lead">Este sitio nació en octubre de 2026, cuando el mar frente al Perú empezó a calentarse como no lo hacía desde 1998. La información existía, pero estaba repartida entre PDFs, páginas en inglés y gráficos que solo entiende un oceanógrafo.</p>
+
+  <p>La idea es simple: que cualquier persona, desde Tumbes hasta Tacna, pueda entrar desde su celular y saber en diez segundos si va a llover en su ciudad y qué tan caliente está el mar.</p>
+
+  <!-- EDITA: reemplaza lo marcado en amarillo con tus datos reales antes de publicar -->
+  <p>Lo hace <mark>[tu nombre]</mark>, desde <mark>[tu ciudad]</mark>. No somos una entidad del Estado ni tenemos relación con el ENFEN, SENAMHI o NOAA: solo usamos los datos que ellos publican.</p>
+
+  <h2>De dónde salen los datos</h2>
+  <ul>
+    <li><b>Temperatura del mar:</b> <a href="https://www.cpc.ncep.noaa.gov/data/indices/" target="_blank" rel="noopener">NOAA Climate Prediction Center</a>, que actualiza los índices cada lunes.</li>
+    <li><b>Mapa del mar en el banner:</b> <a href="https://coralreefwatch.noaa.gov/" target="_blank" rel="noopener">NOAA Coral Reef Watch</a>, diario.</li>
+    <li><b>Imagen satelital:</b> satélite GOES-19 de <a href="https://www.star.nesdis.noaa.gov/GOES/" target="_blank" rel="noopener">NOAA/NESDIS</a>, una foto cada 10 minutos, que obtenemos a través de <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a>.</li>
+    <li><b>Mapa del calor y la lluvia:</b> mediciones satelitales de la NASA servidas por <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a>: temperatura del mar (GHRSST MUR), lluvia (GPM IMERG) y temperatura del suelo (MODIS).</li>
+    <li><b>Pronóstico por ciudad:</b> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, que combina modelos de ECMWF, NOAA y otros servicios.</li>
+    <li><b>Comunicados oficiales:</b> la web del <a href="https://enfen.imarpe.gob.pe/" target="_blank" rel="noopener">ENFEN</a>.</li>
+    <li><b>Cómo prepararte:</b> recomendaciones de <a href="https://www.gob.pe/institucion/indeci/campa%C3%B1as/143492-preparados-ante-el-fenomeno-el-nino" target="_blank" rel="noopener">INDECI</a>, el <a href="https://www.gob.pe/institucion/senamhi/informes-publicaciones/8212944-el-nino-y-sus-efectos-en-las-temperaturas-y-precipitaciones-en-el-peru-analisis-y-recomendaciones" target="_blank" rel="noopener">Informe Técnico N.° 54-2026 de SENAMHI</a> y el <a href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud</a>. Cada consejo enlaza a su documento.</li>
+    <li><b>Noticias:</b> los RSS de grandes medios (RPP, El Comercio, Gestión, La República, Correo, Canal N, Infobae), independientes (Mongabay Latam, Actualidad Ambiental, Salud con Lupa, IDL-Reporteros, Wayka, Sudaca), regionales (Inforegión, El Búho) y estatales (Andina, TV Perú, Radio Nacional), más Google Noticias. Los titulares, fotos y resúmenes son de cada medio.</li>
+    <li><b>Niños anteriores por ciudad:</b> balances de INDECI (2017 y 2023), el inventario de inundaciones de SENAMHI (1983 y 1998), el estudio de CAF sobre El Niño 1997-98, el diario oficial El Peruano y notas de Andina, TV Perú, el Mindef y el CDC del Minsa. Cada dato enlaza a su fuente.</li>
+    <li><b>Cortes de agua y luz (Lima, Arequipa y Piura):</b> lo que publica cada empresa. <a href="https://www.gob.pe/institucion/sedapar/noticias" target="_blank" rel="noopener">SEDAPAR</a> publica cada corte en gob.pe; <a href="https://www.seal.com.pe/clientes/Lists/Calendario/calendar.aspx" target="_blank" rel="noopener">SEAL</a>, en su calendario de cortes programados; <a href="https://www.pluz.pe/es/ayuda/enterate-de-los-cortes-de-luz-programados.html" target="_blank" rel="noopener">Pluz</a>, en un PDF semanal. De <a href="https://www.sedapal.com.pe/paginas/interrupciones-de-servicio" target="_blank" rel="noopener">SEDAPAL</a>, <a href="https://www.gob.pe/institucion/epssgrau/noticias" target="_blank" rel="noopener">EPS Grau</a> y <a href="https://www.gob.pe/enosa" target="_blank" rel="noopener">Enosa</a> mostramos sus avisos en gob.pe, y de <a href="https://www.luzdelsur.pe/es" target="_blank" rel="noopener">Luz del Sur</a>, sus canales de consulta. Revisamos cada fuente cada 30 minutos; ante cualquier duda, manda lo que diga la empresa.</li>
+    <li><b>Avisos oficiales por ciudad:</b> notas que publican en gob.pe los gobiernos regionales, las municipalidades, INDECI, SENAMHI, Osinergmin, Sunass y el Minsa.</li>
+    <li><b>Fotos:</b> solo fotos reales con licencia libre de <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, la mayoría del Ministerio de Defensa del Perú (CC BY 2.0). Cada una indica su autor y su licencia.</li>
+  </ul>
+  <p>No generamos imágenes con inteligencia artificial ni modificamos los datos. Cuando hacemos un cálculo propio, como el nivel de lluvia por ciudad, explicamos cómo en la sección <a href="#metodologia">Cómo calculamos esto</a>.</p>
+
+  <h2 id="metodologia">Cómo calculamos esto</h2>
+  <p>Para que puedas revisar cada número por tu cuenta. No modificamos ningún dato: solo los juntamos y los explicamos.</p>
+  <h3>Niveles del mar frente al Perú</h3>
+  <table class="scale">
+    <tr><td>Normal</td><td>&lt; +0,4 °C</td></tr>
+    <tr><td>Débil</td><td>+0,4 a +1,0 °C</td></tr>
+    <tr><td>Moderado</td><td>+1,0 a +1,7 °C</td></tr>
+    <tr><td>Fuerte</td><td>+1,7 a +3,0 °C</td></tr>
+    <tr><td>Extraordinario</td><td>&gt; +3,0 °C</td></tr>
+  </table>
+  <p class="small">Umbrales aproximados del ENFEN, aplicados al valor semanal del índice Niño 1+2 de NOAA. La categoría oficial la declara el ENFEN.</p>
+  <h3>Nivel de lluvia por ciudad</h3>
+  <table class="scale">
+    <tr><td><span class="lvl"><i class="sw" style="background:var(--lv0)"></i>Poca o nada</span></td><td>&lt; 5 mm/día</td></tr>
+    <tr><td><span class="lvl"><i class="sw" style="background:var(--lv1)"></i>Moderada</span></td><td>5 a 20 mm/día</td></tr>
+    <tr><td><span class="lvl"><i class="sw" style="background:var(--lv2)"></i>Fuerte</span></td><td>20 a 40 mm/día</td></tr>
+    <tr><td><span class="lvl"><i class="sw" style="background:var(--lv3)"></i>Muy fuerte</span></td><td>&gt; 40 mm/día</td></tr>
+  </table>
+  <p class="small">Se mide con el día más lluvioso del pronóstico de 7 días. Para alertas oficiales, sigue a SENAMHI.</p>
+
+  <h2>Si encuentras un error</h2>
+  <p>Escríbenos a <mark>[tu correo]</mark>. Corregimos rápido y dejamos constancia del cambio.</p>
+
+  <h2>Lo que este sitio no es</h2>
+  <p>No es un sistema de alerta oficial. Si hay una emergencia en tu zona, sigue las indicaciones de <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">SENAMHI</a>, <a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a> y tu municipalidad, o llama al <b>115</b>.</p>
+
+  <p class="sign">— <mark>[tu nombre]</mark></p>
+</div></main>
+
+<!-- @pie -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" style="margin-bottom:12px"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg><span class="name" style="font-size:19px">Fenómeno del Niño</span></a>
+      <p style="margin:0">Un proyecto independiente para entender El Niño sin tecnicismos. No somos una entidad del Estado: juntamos y explicamos lo que publican las fuentes oficiales.</p>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <ul><li><a href="/">Inicio</a></li><li><a href="/prepararte">Prepárate</a></li><li><a href="/mapas">Mapas</a></li><li><a href="/noticias">Noticias</a></li><li><a href="/historia">Historia</a></li><li><a href="/lima">Lima</a></li><li><a href="/arequipa">Arequipa</a></li><li><a href="/piura">Piura</a></li><li><a href="/acerca">Quiénes somos</a></li></ul>
+    </div>
+    <div class="fsrc">
+      <h4>Fuentes</h4>
+      <ul>
+        <li><a href="https://enfen.imarpe.gob.pe/" target="_blank" rel="noopener">ENFEN</a></li>
+        <li><a href="https://www.gob.pe/senamhi" target="_blank" rel="noopener">SENAMHI</a></li>
+        <li><a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a></li>
+        <li><a href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud</a></li>
+        <li><a href="https://www.cpc.ncep.noaa.gov/" target="_blank" rel="noopener">NOAA</a> y <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a></li>
+        <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></li>
+        <li><a href="/acerca">Todas las fuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>En una emergencia</h4>
+      <a class="emerg" href="tel:115">115</a>
+      <p style="margin:6px 0 0">Defensa Civil. Sigue a <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">SENAMHI</a> e <a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a>.</p>
+    </div>
+    <div class="legal">Los pronósticos son modelos y pueden cambiar. Fotos con licencia libre de Wikimedia Commons (cada una lleva su autor y licencia); imágenes satelitales de NOAA y NASA (dominio público).</div>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Menú">
+  <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+  <a href="/ciudades" data-mi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><span data-mi-n>Mi ciudad</span></a>
+  <a href="/prepararte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><span>Prepárate</span></a>
+  <button type="button" class="tbmas" data-mas aria-haspopup="dialog" aria-controls="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Más</span></button>
+</nav>
+<dialog class="sheet" id="mas" aria-label="Más secciones">
+  <div class="sheetin">
+    <div class="sheeth"><b>Más secciones</b><button type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheetg">
+    <a href="/mapas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><b>Mapa del calor y la lluvia</b><span>El mar y la lluvia, por satélite</span></a>
+    <a href="/mapas#satelite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.4A4.8 4.8 0 0 0 7 18z"/></svg><b>Satélite</b><span>Las nubes de las últimas 24 horas</span></a>
+    <a href="/noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg><b>Noticias</b><span>Medios y comunicados del ENFEN</span></a>
+    <a href="/historia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><b>Historia</b><span>Los Niños de 1983, 1998, 2017 y 2023</span></a>
+    <a href="/ciudades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><b>Otras ciudades</b><span>La lluvia en 19 ciudades</span></a>
+    <a href="/acerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.5"/></svg><b>Quiénes somos</b><span>Fuentes y cómo calculamos</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /pie -->
+
+<script src="/js/comun.js?v=671958e0"></script>
+</body>
+</html>

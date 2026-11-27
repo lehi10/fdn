@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- @head -->
+<!-- /head -->
+<title>{{nombre}}: cortes de agua y luz, lluvia y avisos · Fenómeno del Niño</title>
+<meta name="description" content="Cortes de agua y luz anunciados en {{cubre}}, pronóstico de lluvia de 7 días y avisos oficiales, al día. Fuentes: {{empresas}}.">
+</head>
+<body data-hub="{{id}}">
+
+<!-- @cabecera -->
+<!-- /cabecera -->
+
+<!-- Página generada por data/paginas.py desde data/plantilla-ciudad.html y api/_regiones.json: edita esos archivos, no este. -->
+<main class="wrap">
+  <div class="phead">
+    <nav class="hubsw" aria-label="Elegir ciudad">{{otras}}</nav>
+    <h1>{{nombre}}</h1>
+    <p id="hoy">Cortes de agua y luz, lluvia y avisos oficiales de {{cubre}}.</p>
+  </div>
+
+  <div class="tabs">
+    <button type="button" data-tab="agua">Agua<span class="cnt" id="n-agua"></span></button>
+    <button type="button" data-tab="luz">Luz<span class="cnt" id="n-luz"></span></button>
+    <button type="button" data-tab="clima">Lluvia</button>
+    <button type="button" data-tab="noticias">Noticias</button>
+    <button type="button" data-tab="prepararte">Prepárate</button>
+  </div>
+
+  <section data-panel="agua" aria-label="Cortes de agua">
+{{agua}}
+  </section>
+
+  <section data-panel="luz" aria-label="Cortes de luz" hidden>
+{{luz}}
+  </section>
+
+  <section data-panel="clima" aria-label="Lluvia esta semana" hidden>
+    <div id="cityBody"><div class="skel" style="height:260px"></div></div>
+    <div class="tiles" style="margin-top:20px">
+      <a class="tile" href="/mapas#satelite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.4A4.8 4.8 0 0 0 7 18z"/></svg>
+        <b>Satélite</b><span>Las nubes sobre {{nombre}} en las últimas 24 horas</span>
+      </a>
+      <a class="tile" href="/mapas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>
+        <b>Mapa del calor y la lluvia</b><span>El mar y la lluvia medidos por satélite</span>
+      </a>
+    </div>
+    <p class="source">Pronóstico: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. No reemplaza los avisos de <a href="https://www.senamhi.gob.pe/?p=aviso-meteorologico" target="_blank" rel="noopener">SENAMHI</a>.</p>
+  </section>
+
+  <section data-panel="noticias" aria-label="Noticias de {{nombre}}" hidden>
+    <h2 class="bh">De fuentes oficiales</h2>
+    <ul class="list" id="oficiales"><li><div class="skel" style="height:90px"></div></li></ul>
+    <p class="source">Notas publicadas en <a href="https://www.gob.pe/" target="_blank" rel="noopener">gob.pe</a> por {{oficiales}}, y por INDECI, SENAMHI, Osinergmin, Sunass y Minsa cuando mencionan a {{nombre}}.</p>
+    <h2 class="bh" style="margin-top:30px">En los medios, esta semana</h2>
+    <ul class="list" id="medios"><li><div class="skel" style="height:90px"></div></li></ul>
+    <p class="source">Notas sobre lluvias, huaicos, cortes y El Niño en {{nombre}}, vía <a href="https://news.google.com/" target="_blank" rel="noopener">Google Noticias</a>.</p>
+  </section>
+
+  <section data-panel="prepararte" aria-label="Prepárate en {{nombre}}" hidden>
+    <div id="zonacta"></div>
+    <a class="todo-cta" href="/historia?ciudad={{nombre}}">
+      <div><b>Qué pasó en {{nombre}} con otros Niños</b><span>Lo que dejaron los de 1983, 1998, 2017 y 2023, con fuentes oficiales.</span></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <h2 class="bh" style="margin-top:30px">Teléfonos</h2>
+    <div class="phones hubphones">
+{{telefonos}}
+      <a href="tel:115"><b>115</b><span>Defensa Civil</span></a>
+      <a href="tel:116"><b>116</b><span>Bomberos</span></a>
+      <a href="tel:106"><b>106</b><span>SAMU, urgencias</span></a>
+    </div>
+    <p class="cite">Fuentes: las páginas oficiales de cada empresa y <a href="https://www.gob.pe/547-telefonos-de-emergencia" target="_blank" rel="noopener">PCM</a>.</p>
+  </section>
+</main>
+
+<!-- @pie -->
+<!-- /pie -->
+
+<script src="/js/comun.js"></script>
+<script src="/js/ciudad.js"></script>
+</body>
+</html>

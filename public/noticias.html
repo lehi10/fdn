@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sitio.css?v=b4233648">
+<!-- /head -->
+<title>Noticias sobre El Niño · Fenómeno del Niño</title>
+<meta name="description" content="Las noticias de los medios peruanos sobre el Fenómeno El Niño en los últimos 30 días, con un resumen de cada nota y los comunicados oficiales del ENFEN.">
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; margin-top: 22px; }
+  .layout > * { min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chips button { padding: 6px 13px; font-size: 14.5px; }
+  .tipos { display: flex; gap: 4px 20px; margin-bottom: 12px; font-size: 15px; overflow-x: auto; scrollbar-width: none; }
+  .tipos::-webkit-scrollbar { display: none; }
+  .tipos button { flex: none; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); padding: 4px 0; font: inherit; cursor: pointer; white-space: nowrap; }
+  .tipos button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+  .tag { font-size: 11.5px; font-weight: 600; letter-spacing: .03em; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; margin-left: 4px; }
+  .count { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .ndia { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 2px solid var(--rule); padding: 26px 0 6px; margin: 0; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .items li { border-bottom: 1px solid var(--line); }
+  .items a { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; padding: 18px 0; color: var(--text); text-decoration: none; }
+  .items img, .items .noimg { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: var(--soft); border-radius: 4px; }
+  .items h2 { font-family: var(--serif); font-size: 22px; line-height: 1.22; font-weight: 600; letter-spacing: -.005em; margin: 0 0 6px; }
+  .items a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; }
+  .meta { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+  .meta b { color: var(--text); font-weight: 600; }
+  .items p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+  .ext { font-size: 13px; color: var(--link); margin-top: 6px; display: inline-block; }
+  aside .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .note { font-size: 13.5px; color: var(--muted); margin-top: 28px; }
+  .nskel { height: 120px; margin: 18px 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 8px; }
+    aside { order: 2; margin-top: 30px; }
+  }
+  @media (max-width: 760px) {
+    /* en el celular los filtros se deslizan de lado en una sola fila */
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 8px; padding: 0 16px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { flex: none; }
+    .items a { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
+    .items img, .items .noimg { aspect-ratio: 1; }
+    .items h2 { font-size: 17.5px; }
+    .meta { font-size: 12.5px; margin-bottom: 4px; }
+    .items p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; }
+    .ext { display: none; }
+    .ndia { padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+<!-- @cabecera -->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Fenómeno del Niño, inicio">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg>
+      <span><span class="name">Fenómeno del Niño</span><span class="tag">El Niño en el Perú, al día</span></span>
+    </a>
+    <nav class="main" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/ciudades" data-mi><span data-mi-n>Mi ciudad</span></a>
+      <a href="/prepararte">Prepárate</a>
+      <a href="/mapas">Mapas</a>
+      <a href="/noticias">Noticias</a>
+      <a href="/historia">Historia</a>
+    </nav>
+    <div class="hact">
+      <a class="sos" href="tel:115" aria-label="Emergencias: llamar al 115, Defensa Civil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>115</a>
+      <button class="wa" type="button" data-share="page" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Compartir</span></button>
+    </div>
+  </div>
+</header>
+<div class="estadobar" id="estadobar" hidden><div class="wrap"><span class="ebt">Estado oficial</span><a id="estadotxt" target="_blank" rel="noopener"></a></div></div>
+<!-- /cabecera -->
+
+<main id="contenido" class="wrap">
+  <div class="phead">
+  <h1>Noticias sobre El Niño</h1>
+  <p>Lo que publicaron los medios peruanos en los últimos 30 días, de grandes medios, independientes, regionales y estatales, con un resumen de cada nota. Se actualiza cada hora. Al tocar una noticia vas a la web del medio.</p>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="tipos" id="tipos" role="group" aria-label="Tipo de medio"></div>
+      <div class="chips pills" id="chips" role="group" aria-label="Filtrar por medio"></div>
+      <p class="count" id="count"></p>
+      <div id="lista"><div class="skel nskel"></div><div class="skel nskel"></div><div class="skel nskel"></div></div>
+      <p class="note">Selección automática de los RSS de grandes medios (RPP, El Comercio, Gestión, La República, Correo, Canal N, Infobae), medios independientes (Mongabay Latam, Actualidad Ambiental, Salud con Lupa, IDL-Reporteros, Wayka, Sudaca), regionales (Inforegión, El Búho) y estatales (Andina, TV Perú, Radio Nacional), más Google Noticias. Solo incluimos notas que hablan de El Niño en el titular o el resumen. Los titulares, las fotos y los resúmenes pertenecen a cada medio.</p>
+    </div>
+    <aside>
+      <h2 class="bh">Comunicados oficiales del ENFEN</h2>
+      <p class="sub">La comisión del Estado que vigila El Niño. Estos documentos son la fuente oficial.</p>
+      <ul class="list" id="docs"><li class="loading">Cargando…</li></ul>
+    </aside>
+  </div>
+</main>
+
+<!-- @pie -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" style="margin-bottom:12px"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12304d"/><path d="M11 13.5c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 4.4-2.4 5.8-1" fill="none" stroke="#ef7d3c" stroke-width="2.6" stroke-linecap="round"/><text x="20" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="600" fill="#fff">n</text></svg><span class="name" style="font-size:19px">Fenómeno del Niño</span></a>
+      <p style="margin:0">Un proyecto independiente para entender El Niño sin tecnicismos. No somos una entidad del Estado: juntamos y explicamos lo que publican las fuentes oficiales.</p>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <ul><li><a href="/">Inicio</a></li><li><a href="/prepararte">Prepárate</a></li><li><a href="/mapas">Mapas</a></li><li><a href="/noticias">Noticias</a></li><li><a href="/historia">Historia</a></li><li><a href="/lima">Lima</a></li><li><a href="/arequipa">Arequipa</a></li><li><a href="/piura">Piura</a></li><li><a href="/acerca">Quiénes somos</a></li></ul>
+    </div>
+    <div class="fsrc">
+      <h4>Fuentes</h4>
+      <ul>
+        <li><a href="https://enfen.imarpe.gob.pe/" target="_blank" rel="noopener">ENFEN</a></li>
+        <li><a href="https://www.gob.pe/senamhi" target="_blank" rel="noopener">SENAMHI</a></li>
+        <li><a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a></li>
+        <li><a href="https://www.gob.pe/minsa" target="_blank" rel="noopener">Ministerio de Salud</a></li>
+        <li><a href="https://www.cpc.ncep.noaa.gov/" target="_blank" rel="noopener">NOAA</a> y <a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank" rel="noopener">NASA GIBS</a></li>
+        <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></li>
+        <li><a href="/acerca">Todas las fuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>En una emergencia</h4>
+      <a class="emerg" href="tel:115">115</a>
+      <p style="margin:6px 0 0">Defensa Civil. Sigue a <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener">SENAMHI</a> e <a href="https://www.gob.pe/indeci" target="_blank" rel="noopener">INDECI</a>.</p>
+    </div>
+    <div class="legal">Los pronósticos son modelos y pueden cambiar. Fotos con licencia libre de Wikimedia Commons (cada una lleva su autor y licencia); imágenes satelitales de NOAA y NASA (dominio público).</div>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Menú">
+  <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+  <a href="/ciudades" data-mi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><span data-mi-n>Mi ciudad</span></a>
+  <a href="/prepararte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><span>Prepárate</span></a>
+  <button type="button" class="tbmas" data-mas aria-haspopup="dialog" aria-controls="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Más</span></button>
+</nav>
+<dialog class="sheet" id="mas" aria-label="Más secciones">
+  <div class="sheetin">
+    <div class="sheeth"><b>Más secciones</b><button type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheetg">
+    <a href="/mapas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><b>Mapa del calor y la lluvia</b><span>El mar y la lluvia, por satélite</span></a>
+    <a href="/mapas#satelite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1.4A4.8 4.8 0 0 0 7 18z"/></svg><b>Satélite</b><span>Las nubes de las últimas 24 horas</span></a>
+    <a href="/noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg><b>Noticias</b><span>Medios y comunicados del ENFEN</span></a>
+    <a href="/historia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><b>Historia</b><span>Los Niños de 1983, 1998, 2017 y 2023</span></a>
+    <a href="/ciudades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></svg><b>Otras ciudades</b><span>La lluvia en 19 ciudades</span></a>
+    <a href="/acerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.5"/></svg><b>Quiénes somos</b><span>Fuentes y cómo calculamos</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /pie -->
+
+<script src="/js/comun.js?v=671958e0"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  // guardadas 30 minutos en este teléfono (ver comun.js)
+  function getJSON(u) { return FDN.getJSON(u, 30); }
+  function lima(iso, o) { return new Date(iso).toLocaleString("es-PE", Object.assign({ timeZone: "America/Lima" }, o)); }
+  function diaKey(iso) { return lima(iso, { year: "numeric", month: "2-digit", day: "2-digit" }); }
+  function diaNombre(iso) {
+    var k = diaKey(iso);
+    if (k === diaKey(new Date().toISOString())) return "Hoy";
+    if (k === diaKey(new Date(Date.now() - 864e5).toISOString())) return "Ayer";
+    return lima(iso, { weekday: "long", day: "numeric", month: "long" });
+  }
+  function hace(iso) {
+    var m = Math.round((Date.now() - new Date(iso)) / 6e4);
+    if (m < 60) return "hace " + Math.max(1, m) + " min";
+    var h = Math.round(m / 60);
+    if (h < 24) return "hace " + h + (h === 1 ? " hora" : " horas");
+    return lima(iso, { hour: "numeric", minute: "2-digit" });
+  }
+  function foto(n) {
+    return n.image
+      ? "<img src='" + esc(n.image) + "' alt='' loading='lazy' referrerpolicy='no-referrer' onerror=\"this.outerHTML='<div class=noimg></div>'\">"
+      : "<div class='noimg'></div>";
+  }
+
+  var todas = [], medio = "Todas", tipo = "todos";
+  var TIPOS = [["todos", "Todos"], ["grande", "Grandes medios"], ["independiente", "Independientes"], ["regional", "Regionales"], ["estatal", "Estatales"]];
+  var ETIQ = { independiente: "Independiente", regional: "Regional", estatal: "Estatal" };
+  function pintar() {
+    var deTipo = tipo === "todos" ? todas : todas.filter(function (n) { return n.tipo === tipo; });
+    var items = medio === "Todas" ? deTipo : deTipo.filter(function (n) { return n.source === medio; });
+    [].forEach.call($("tipos").children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === tipo); });
+    // los botones de medios muestran solo los del tipo elegido
+    var cuenta = {};
+    deTipo.forEach(function (n) { cuenta[n.source] = (cuenta[n.source] || 0) + 1; });
+    var medios = Object.keys(cuenta).sort(function (a, b) { return cuenta[b] - cuenta[a]; });
+    $("chips").innerHTML = ["Todas"].concat(medios).map(function (m) {
+      return "<button type='button' data-m='" + esc(m) + "' aria-pressed='" + (m === medio) + "'>" + esc(m) + " <small>" + (m === "Todas" ? deTipo.length : cuenta[m]) + "</small></button>";
+    }).join("");
+    [].forEach.call($("chips").children, function (b) { b.onclick = function () { medio = b.getAttribute("data-m"); pintar(); }; });
+    $("count").textContent = items.length + (items.length === 1 ? " noticia" : " noticias");
+    var html = "", dia = null;
+    items.forEach(function (n) {
+      var d = diaNombre(n.date);
+      if (d !== dia) {
+        if (dia !== null) html += "</ul>";
+        html += "<h3 class='ndia'>" + d + "</h3><ul class='items'>";
+        dia = d;
+      }
+      html += "<li><a href='" + esc(n.link) + "' target='_blank' rel='noopener'>" + foto(n) +
+        "<div><h2>" + esc(n.title) + "</h2>" +
+        "<div class='meta'><b>" + esc(n.source || "Medio") + "</b>" + (ETIQ[n.tipo] ? "<span class='tag'>" + ETIQ[n.tipo] + "</span>" : "") + " · " + hace(n.date) + "</div>" +
+        (n.resumen ? "<p>" + esc(n.resumen) + "</p>" : "") +
+        "<span class='ext'>Leer en " + esc(n.source || "el medio") + "</span></div></a></li>";
+    });
+    $("lista").innerHTML = html ? html + "</ul>" : "<p class='loading'>No hay noticias de este tipo de medio en los últimos 30 días.</p>";
+  }
+
+  getJSON("/api/noticias?n=60&dias=30").then(function (items) {
+    todas = items.sort(function (a, b) { return b.date.localeCompare(a.date); });
+    $("tipos").innerHTML = TIPOS.filter(function (t) { return t[0] === "todos" || todas.some(function (n) { return n.tipo === t[0]; }); }).map(function (t) {
+      return "<button type='button' data-t='" + t[0] + "'>" + t[1] + "</button>";
+    }).join("");
+    [].forEach.call($("tipos").children, function (b) { b.onclick = function () { tipo = b.getAttribute("data-t"); medio = "Todas"; pintar(); }; });
+    pintar();
+  }).catch(function () {
+    $("lista").innerHTML = "<p class='loading'>No pudimos cargar las noticias. Vuelve a intentar en unos minutos.</p>";
+  });
+
+  getJSON("/api/enfen").then(function (d) {
+    $("docs").innerHTML = d.comunicados.map(function (c) {
+      return "<li><a href='" + esc(c.link) + "' target='_blank' rel='noopener'>" + esc(c.title.replace(/Enfen/i, "ENFEN")) + "</a><small>Documento oficial en PDF</small></li>";
+    }).slice(0, innerWidth < 900 ? 3 : 8).join("") + "<li><a href='https://enfen.imarpe.gob.pe/' target='_blank' rel='noopener'>Ver todos en la web del ENFEN</a></li>";
+  }).catch(function () {
+    $("docs").innerHTML = "<li><a href='https://enfen.imarpe.gob.pe/' target='_blank' rel='noopener'>Ver los comunicados en la web del ENFEN</a></li>";
+  });
+})();
+</script>
+</body>
+</html>
